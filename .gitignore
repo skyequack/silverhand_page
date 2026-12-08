@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+.vercel
+.env*.local
+
+# Final report: not approved for public release (see PLACEHOLDERS.md)
+/220929015_Omer_FinalReport.pdf

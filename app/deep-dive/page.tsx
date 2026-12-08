@@ -1,131 +1,46 @@
-import { Metadata } from 'next';
-import Section, { SectionHeading } from '@/components/Section';
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Wrench, Zap, Battery, Cpu, Code, ArrowRight } from 'lucide-react';
+import { ArrowRight, Battery, Code, Cpu, Wrench, Zap } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Engineering Deep Dive | SilverHand',
-  description: 'Detailed technical documentation covering mechanical design, electronics, power systems, control, and software.',
+  title: 'Engineering | Silverhand',
+  description: 'Subsystem notes for the Silverhand v2 prototype: mechanical, electronics, power, control and software.',
 };
 
+const sections = [
+  { title: 'Mechanical design', href: '/deep-dive/mechanical', icon: Wrench, description: 'Per-finger PLA linkage, one MG996 servo per finger, FEA and measured range of motion.' },
+  { title: 'Electronics and sensing', href: '/deep-dive/electronics', icon: Zap, description: 'Three conditioned EMG modules, virtual ground, Arduino Nano, OLED and the KiCad board.' },
+  { title: 'Power architecture', href: '/deep-dive/power', icon: Battery, description: 'One 12 V battery, a regulated 8 V branch for sensing and logic, a separate 6 V branch for servos.' },
+  { title: 'Control and validation', href: '/deep-dive/control', icon: Cpu, description: 'Rest and flex calibration, proportional mapping, and why finger selection failed.' },
+  { title: 'Firmware and software', href: '/deep-dive/software', icon: Code, description: 'The 250 Hz Nano loop, firmware states, and the PySide6 companion app.' },
+];
+
 export default function DeepDivePage() {
-  const sections = [
-    {
-      title: 'Mechanical Design',
-      href: '/deep-dive/mechanical',
-      icon: Wrench,
-      description: 'CAD models, servo linkage design, 3D-printed components, and materials selection.',
-      color: 'cyan',
-    },
-    {
-      title: 'Electronics',
-      href: '/deep-dive/electronics',
-      icon: Zap,
-      description: 'EMG analog front-end, PCB design, component selection, and signal conditioning.',
-      color: 'blue',
-    },
-    {
-      title: 'Power System',
-      href: '/deep-dive/power',
-      icon: Battery,
-      description: 'Battery selection, power distribution, voltage regulation, and runtime analysis.',
-      color: 'purple',
-    },
-    {
-      title: 'Control Model',
-      href: '/deep-dive/control',
-      icon: Cpu,
-      description: 'Control loop architecture, calibration procedure, threshold detection, and latency optimization.',
-      color: 'cyan',
-    },
-    {
-      title: 'Software & Firmware',
-      href: '/deep-dive/software',
-      icon: Code,
-      description: 'Python control code, Pico firmware, communication protocols, and system integration.',
-      color: 'blue',
-    },
-  ];
-
-  const colorMap: Record<string, string> = {
-    cyan: 'border-primary/30 bg-primary/10 text-secondary',
-    blue: 'border-primary/30 bg-primary/10 text-primary',
-    purple: 'border-purple-500/30 bg-purple-500/10 text-purple-400',
-  };
-
   return (
     <>
-      <Section className="pt-24">
-        <div className="max-w-6xl mx-auto">
-          <SectionHeading className="text-center mb-4">
-            Engineering <span className="gradient-text">Deep Dive</span>
-          </SectionHeading>
-          <p className="text-xl text-gray-400 text-center mb-16 max-w-3xl mx-auto">
-            Comprehensive technical documentation for each subsystem. Click any section to explore detailed 
-            design notes, schematics, BOMs, and downloadable files.
+      <section className="site-shell pb-16 pt-20">
+        <p className="eyebrow">03 / Engineering</p>
+        <div className="mt-5 grid gap-8 lg:grid-cols-[1fr_.72fr]">
+          <h1 className="text-5xl font-semibold leading-[1.02] md:text-7xl">Subsystem notes.</h1>
+          <p className="self-end text-lg text-[#a4abb5]">
+            How each part of the v2 prototype works, what was measured, and what was not. Numbers come from the final project report (July 2026) and the current firmware.
           </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
-            {sections.map((section) => {
-              const Icon = section.icon;
-              return (
-                <Link 
-                  key={section.href}
-                  href={section.href}
-                  className="group glass-card glass-card-hover p-8"
-                >
-                  <div className="flex items-start gap-4">
-                    <div className={`shrink-0 w-14 h-14 rounded-lg flex items-center justify-center border ${colorMap[section.color]}`}>
-                      <Icon className="h-7 w-7" />
-                    </div>
-                    <div className="flex-1">
-                      <h3 className="text-2xl font-bold text-white mb-2 group-hover:text-secondary transition-colors">
-                        {section.title}
-                      </h3>
-                      <p className="text-gray-400 mb-4">
-                        {section.description}
-                      </p>
-                      <div className="inline-flex items-center text-secondary text-sm font-medium group-hover:text-secondary/80">
-                        Explore <ArrowRight className="ml-1 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                      </div>
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-
-          <div className="glass-card p-8">
-            <h2 className="text-2xl font-bold text-white mb-4">Overview</h2>
-            <p className="text-gray-300 leading-relaxed mb-4">
-              SilverHand integrates multiple engineering disciplines into a cohesive assistive device. The mechanical 
-              structure provides the physical interface and force transmission. The electronics capture and process 
-              biological signals. The power system enables portable operation. The control model translates user intent 
-              into actuator commands. And the software orchestrates all subsystems in real time.
-            </p>
-            <p className="text-gray-300 leading-relaxed mb-4">
-              Each subsection below provides detailed technical information sufficient to replicate, modify, or extend 
-              the design. All CAD files, schematics, and source code are available in the Downloads section.
-            </p>
-            <div className="flex gap-4 mt-6">
-              <Link 
-                href="/downloads" 
-                className="inline-flex items-center px-6 py-3 text-base font-medium text-white bg-primary rounded-lg hover:bg-primary transition-all shadow-lg shadow-primary-500/40"
-              >
-                View All Downloads
-              </Link>
-              <Link 
-                href="/build-instructions" 
-                className="inline-flex items-center px-6 py-3 text-base font-medium text-secondary border border-secondary/50 rounded-lg hover:bg-secondary/10 hover:border-secondary transition-all"
-              >
-                Build Instructions
-              </Link>
-            </div>
-          </div>
         </div>
-      </Section>
+      </section>
+      <section className="site-shell pb-20">
+        <div className="grid gap-px border border-[#29313a] bg-[#29313a] md:grid-cols-2">
+          {sections.map(({ title, href, icon: Icon, description }) => (
+            <Link key={href} href={href} className="group bg-[#11151a] p-8 hover:bg-[#161c22]">
+              <Icon size={22} className="text-[#89a7ca]" />
+              <h2 className="mt-6 text-2xl font-semibold">{title}</h2>
+              <p className="mt-3 text-sm text-[#969eaa]">{description}</p>
+              <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#a9c1df]">
+                Read <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
     </>
   );
 }
-
-

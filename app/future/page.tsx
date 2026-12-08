@@ -1,181 +1,96 @@
-import { Metadata } from 'next';
-import Section, { SectionHeading } from '@/components/Section';
-import { Brain, Target, Package, Users } from 'lucide-react';
+import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Future Work | SilverHand',
-  description: 'Planned improvements, research directions, and roadmap for SilverHand development.',
+  title: 'Next steps | Silverhand',
+  description: 'Planned work after Silverhand v2: a safe unified grip, real measurements, better EMG sensing, and a strict test before finger selection returns.',
 };
 
+const steps = [
+  {
+    n: '01',
+    title: 'A safe, unified grip',
+    body: 'Keep the control that works: one effort signal, three fingers closing together. Make it safe by default.',
+    points: [
+      'Boot into an idle state; nothing moves until calibrated and armed',
+      'Watchdog, signal-fault detection and command timeout',
+      'On a fault or lost signal, the hand relaxes open and the servos detach',
+      'A per-user maximum angle',
+    ],
+  },
+  {
+    n: '02',
+    title: 'Measure what has no number',
+    body: 'Every figure on this site should trace to a log. The missing ones get measured next, with the method published alongside the result.',
+    points: [
+      'Grip force, assisted versus unassisted, repeated trials',
+      'Effort-to-motion latency from a firmware test stream, plus video for the full chain',
+      'Calibration time, false activations at rest, device mass, battery life',
+    ],
+  },
+  {
+    n: '03',
+    title: 'Better EMG sensing',
+    body: 'The modules output a rectified envelope, and the three channels largely move together. The next front end should expose more of the signal.',
+    points: [
+      'Raw differential EMG: instrumentation amplifier, proper filtering, safe isolation',
+      'Electrode remapping until channel correlation during contraction is well below 0.81',
+      'More channels or another modality (force, tendon motion, mechanomyography) if needed',
+    ],
+  },
+  {
+    n: '04',
+    title: 'Finger selection, only if it passes',
+    body: 'Finger selection is paused, not abandoned. It returns only if new sensing passes a test fixed in advance.',
+    points: [
+      'At least 80% whole-trial accuracy',
+      'At least 75% recall for every finger',
+      'At least 10 trials per finger across at least 2 sessions, held out by trial',
+    ],
+  },
+  {
+    n: '05',
+    title: 'Hardware that outgrows the Nano',
+    body: 'The Nano\'s 2 KB of RAM is nearly full. Later revisions need a larger controller, lighter actuators than three MG996 servos, force or current sensing for closed-loop grip, and a sealed electronics enclosure.',
+  },
+  {
+    n: '06',
+    title: 'Testing beyond one hand',
+    body: 'All testing so far is on one able-bodied user, the author. Testing with people who have reduced hand function comes after the safety work, with ethical review and a clinician present.',
+  },
+];
+
 export default function FuturePage() {
-  const futureItems = [
-    {
-      title: 'Multichannel EMG',
-      icon: Brain,
-      priority: 'High',
-      risk: 'Medium',
-      description: 'Expand from single-channel to 4–8 channel EMG sensing to enable independent finger control and grasp pattern recognition.',
-      details: [
-        'Additional INA128 channels with multiplexed ADC',
-        'Higher-resolution ADC (12–16 bit) for improved SNR',
-        'Feature extraction (RMS, mean frequency) for classification',
-      ],
-    },
-    {
-      title: 'ML-Based Intent Classification',
-      icon: Target,
-      priority: 'High',
-      risk: 'High',
-      description: 'Replace threshold-based control with machine learning model trained on user-specific EMG patterns for grasp types (power grip, pinch, etc.).',
-      details: [
-        'Dataset collection: record EMG for common grasp intents',
-        'Lightweight classifier (e.g., LDA, SVM) running on Pi Zero',
-        'Real-time inference latency target: <20ms',
-      ],
-    },
-    {
-      title: 'Product-Level Enclosure',
-      icon: Package,
-      priority: 'Medium',
-      risk: 'Low',
-      description: 'Design injection-molded or thermoformed enclosure for improved aesthetics, durability, and comfort.',
-      details: [
-        'Ergonomic strap system with padding',
-        'IP54 rating for moisture/dust resistance',
-        'Integrated battery compartment with charging port',
-      ],
-    },
-    {
-      title: 'Clinical Testing & Validation',
-      icon: Users,
-      priority: 'High',
-      risk: 'High',
-      description: 'Conduct user studies with arthritis patients to validate functional benefit, safety, and usability.',
-      details: [
-        'IRB approval for human subjects research',
-        'Standardized grip strength and ADL (activities of daily living) assessments',
-        'Longitudinal study (4–8 weeks) to assess real-world adoption',
-      ],
-    },
-  ];
-
-  const priorityColor = (priority: string) => {
-    switch (priority) {
-      case 'High': return 'text-red-400 border-red-400/30 bg-red-400/10';
-      case 'Medium': return 'text-secondary border-secondary/30 bg-secondary/10';
-      case 'Low': return 'text-green-400 border-green-400/30 bg-green-400/10';
-      default: return 'text-gray-400 border-gray-400/30 bg-gray-400/10';
-    }
-  };
-
-  const riskColor = (risk: string) => {
-    switch (risk) {
-      case 'High': return 'text-red-400';
-      case 'Medium': return 'text-secondary';
-      case 'Low': return 'text-green-400';
-      default: return 'text-gray-400';
-    }
-  };
-
   return (
     <>
-      <Section className="pt-24">
-        <div className="max-w-6xl mx-auto">
-          <SectionHeading className="text-center mb-4">
-            Future <span className="gradient-text">Work</span>
-          </SectionHeading>
-          <p className="text-xl text-gray-400 text-center mb-16 max-w-3xl mx-auto">
-            Planned enhancements and research directions to evolve SilverHand from proof-of-concept 
-            to validated assistive device.
+      <section className="site-shell pb-16 pt-20">
+        <p className="eyebrow">06 / Next steps</p>
+        <div className="mt-5 grid gap-8 lg:grid-cols-[1fr_.72fr]">
+          <h1 className="text-5xl font-semibold leading-[1.02] md:text-7xl">Make the simple thing excellent.</h1>
+          <p className="self-end text-lg text-[#a4abb5]">
+            The order is deliberate: safety, then measurement, then sensing. Finger selection comes back only when the data earns it. These are plans, not results.
           </p>
-
-          <div className="space-y-8 mb-16">
-            {futureItems.map((item, idx) => {
-              const Icon = item.icon;
-              return (
-                <div key={idx} className="glass-card p-8">
-                  <div className="flex items-start gap-6">
-                    <div className="shrink-0 w-16 h-16 rounded-lg bg-primary/10 border border-primary/30 flex items-center justify-center">
-                      <Icon className="h-8 w-8 text-secondary" />
-                    </div>
-                    <div className="flex-1">
-                      <div className="flex items-start justify-between mb-3">
-                        <h3 className="text-2xl font-bold text-white">{item.title}</h3>
-                        <div className="flex gap-2">
-                          <span className={`px-3 py-1 text-xs font-semibold rounded-full border ${priorityColor(item.priority)}`}>
-                            {item.priority} Priority
-                          </span>
-                          <span className={`px-3 py-1 text-xs font-semibold rounded-full border border-gray-700 ${riskColor(item.risk)}`}>
-                            {item.risk} Risk
-                          </span>
-                        </div>
-                      </div>
-                      <p className="text-gray-300 mb-4 leading-relaxed">{item.description}</p>
-                      <div>
-                        <h4 className="text-sm font-semibold text-white mb-2">Implementation Details:</h4>
-                        <ul className="space-y-1 text-gray-400 text-sm">
-                          {item.details.map((detail, dIdx) => (
-                            <li key={dIdx} className="flex items-start">
-                              <span className="text-secondary mr-2">•</span>
-                              {detail}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="glass-card p-8 mb-8">
-            <h2 className="text-2xl font-bold text-white mb-4">Additional Considerations</h2>
-            <ul className="space-y-3 text-gray-300">
-              <li className="flex items-start">
-                <span className="text-secondary mr-3 mt-1">•</span>
-                <span><strong className="text-white">Haptic feedback:</strong> Integrate vibration motor to provide 
-                tactile confirmation of grasp state (open/closed).</span>
-              </li>
-              <li className="flex items-start">
-                <span className="text-secondary mr-3 mt-1">•</span>
-                <span><strong className="text-white">Wireless connectivity:</strong> Bluetooth Low Energy for 
-                mobile app integration (calibration, battery monitoring, usage analytics).</span>
-              </li>
-              <li className="flex items-start">
-                <span className="text-secondary mr-3 mt-1">•</span>
-                <span><strong className="text-white">Customization service:</strong> Online configurator for 
-                hand size, finger lengths, and material preferences (3D printing on demand).</span>
-              </li>
-              <li className="flex items-start">
-                <span className="text-secondary mr-3 mt-1">•</span>
-                <span><strong className="text-white">Cost reduction:</strong> Target bill of materials below $150 
-                through volume purchasing and design-for-manufacturing optimization.</span>
-              </li>
-            </ul>
-          </div>
-
-          <div className="glass-card p-8">
-            <h2 className="text-2xl font-bold text-white mb-4">Research Alignment</h2>
-            <p className="text-gray-300 leading-relaxed mb-4">
-              Future development of SilverHand aligns with global research in biomechatronics and assistive 
-              robotics. Key research themes that guide our work include:
-            </p>
-            <ul className="list-disc list-inside text-gray-300 space-y-2">
-              <li>User-centered design for wearable robotics and accessibility</li>
-              <li>Real-time biosignal processing and intent decoding</li>
-              <li>Accessible, low-cost assistive technology through open-source design</li>
-              <li>Human-robot interaction and transparent, intuitive control</li>
-            </ul>
-            <p className="text-gray-300 leading-relaxed mt-4">
-              Collaboration opportunities are welcomed for clinical trials, advanced control algorithms, 
-              and translational research toward broader accessibility and impact.
-            </p>
-          </div>
         </div>
-      </Section>
+      </section>
+      <section className="site-shell pb-20">
+        <div className="grid gap-px border border-[#29313a] bg-[#29313a]">
+          {steps.map((s) => (
+            <article key={s.n} className="grid gap-4 bg-[#11151a] p-6 md:grid-cols-[72px_260px_1fr]">
+              <span className="font-mono text-xs text-[#718dad]">{s.n}</span>
+              <h2 className="text-xl font-semibold">{s.title}</h2>
+              <div>
+                <p className="text-sm text-[#a3aab4]">{s.body}</p>
+                {s.points && (
+                  <ul className="mt-4 grid gap-2">
+                    {s.points.map((p) => (
+                      <li key={p} className="border-l border-[#536d8a] pl-4 text-sm text-[#949ca7]">{p}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
     </>
   );
 }
-
-

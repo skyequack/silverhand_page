@@ -1,92 +1,50 @@
-import { Metadata } from 'next';
-import Section, { SectionHeading } from '@/components/Section';
-import { FileText, ExternalLink } from 'lucide-react';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { FileText } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Publications | SilverHand',
-  description: 'Academic publications, conference presentations, and related research.',
+  title: 'Report and references | Silverhand',
+  description: 'The Silverhand final project report and the main references it compares against.',
 };
 
-export default function PublicationsPage() {
-  const publications = [
-    {
-      title: 'SilverHand: An Open-Source EMG-Controlled Hand Exoskeleton for Accessible Assistive Technology',
-      authors: 'Omer Mohammed, Ramya S. Moorthy',
-      venue: 'Manuscript in preparation',
-      year: '2025',
-      type: 'Journal Article',
-      link: '#',
-      status: 'In Preparation',
-    },
-  ];
+const references = [
+  'M. Roy Chowdhury et al., "MyoText: sEMG to Text via Finger Classification and Transformer-Based Decoding," Proc. ACM IMWUT, 2026.',
+  'W. Geng et al., "Gesture Recognition by Instantaneous Surface EMG Images," Scientific Reports, vol. 6, 36571, 2016.',
+  'A. Wege and A. Zimmermann, "Electromyography Sensor Based Control for a Hand Exoskeleton," IEEE ROBIO, 2007, pp. 1470 to 1475.',
+  'D. Farina et al., "The Extraction of Neural Information from the Surface EMG for the Control of Upper-Limb Prostheses," IEEE Reviews in Biomedical Engineering, vol. 7, pp. 121 to 136, 2014.',
+  'T. Bao et al., "Toward Robust, Adaptive, and Reliable Upper-Limb Motion Estimation," IEEE JBHI, vol. 26, no. 8, pp. 3822 to 3835, 2022.',
+];
 
+export default function PublicationsPage() {
   return (
     <>
-      <Section className="pt-24">
-        <div className="max-w-4xl mx-auto">
-          <SectionHeading className="mb-8">
-            Publications & <span className="gradient-text">Research</span>
-          </SectionHeading>
-
-          <div className="glass-card p-8 mb-8">
-            <h2 className="text-2xl font-bold text-white mb-4">Academic Output</h2>
-            <p className="text-gray-300 leading-relaxed">
-              This page will be updated with publications, conference presentations, and related research 
-              as they become available. The project is currently in active development and documentation phase.
+      <section className="site-shell pb-16 pt-20">
+        <p className="eyebrow">Report and references</p>
+        <h1 className="mt-5 max-w-4xl text-5xl font-semibold md:text-7xl">The written record.</h1>
+      </section>
+      <section className="site-shell pb-12">
+        <article className="glass-card flex gap-5 p-6">
+          <FileText className="shrink-0 text-[#89a7ca]" />
+          <div>
+            <p className="eyebrow">Final project report · 2026</p>
+            <h2 className="mt-3 text-2xl font-semibold">Silverhand: Design and Development of a sEMG-Based Assistive Hand Exoskeleton</h2>
+            <p className="mt-3 text-sm text-[#a3aab4]">Omer Mohammed. Guided by Dr. Ramya S. Moorthy and Mr. Sivayazi Kappagantula.</p>
+            <p className="mt-1 text-sm text-[#8f98a4]">B.Tech final-year project report, Manipal Institute of Technology, July 2026.</p>
+            <p className="mt-4 text-sm text-[#c4c8cf]">
+              Final report available on request. <Link href="/contact" className="text-[#a9c1df] underline">Contact the author</Link>.
             </p>
           </div>
-
-          <div className="space-y-6">
-            {publications.map((pub, idx) => (
-              <div key={idx} className="glass-card p-6">
-                <div className="flex items-start gap-4">
-                  <div className="shrink-0 w-12 h-12 rounded-lg bg-primary/10 border border-primary/30 flex items-center justify-center">
-                    <FileText className="h-6 w-6 text-secondary" />
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex items-start justify-between mb-2">
-                      <h3 className="text-lg font-bold text-white pr-4">{pub.title}</h3>
-                      <span className="shrink-0 px-3 py-1 text-xs font-semibold bg-primary/10 border border-primary/30 text-secondary rounded-full">
-                        {pub.status}
-                      </span>
-                    </div>
-                    <p className="text-gray-400 mb-2">{pub.authors}</p>
-                    <p className="text-sm text-gray-500 mb-3">
-                      {pub.venue} • {pub.year} • {pub.type}
-                    </p>
-                    {pub.link !== '#' && (
-                      <a
-                        href={pub.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-secondary hover:text-secondary/80 text-sm"
-                      >
-                        View Publication <ExternalLink className="h-4 w-4" />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="glass-card p-8 mt-8">
-            <h2 className="text-2xl font-bold text-white mb-4">Related Literature</h2>
-            <p className="text-gray-300 mb-4">
-              SilverHand builds upon foundational work in biomechatronics, EMG control, and assistive robotics. 
-              Key references include:
-            </p>
-            <ul className="space-y-2 text-gray-400 text-sm">
-              <li>• Surface EMG signal processing and control strategies for prosthetics and exoskeletons</li>
-              <li>• Low-cost assistive device design and fabrication methodologies</li>
-              <li>• User-centered design for wearable robotics</li>
-              <li>• Clinical outcomes in arthritis rehabilitation and assistive technology adoption</li>
-            </ul>
-          </div>
-        </div>
-      </Section>
+        </article>
+        <p className="mt-6 text-sm text-[#8f98a4]">No peer-reviewed publication has come from this project yet.</p>
+      </section>
+      <section className="site-shell pb-20">
+        <p className="rule-label">Key references from the report</p>
+        <ul className="mt-6 grid gap-3">
+          {references.map((r) => (
+            <li key={r} className="border-l border-[#536d8a] pl-4 text-sm text-[#a3aab4]">{r}</li>
+          ))}
+        </ul>
+      </section>
     </>
   );
 }
-
-

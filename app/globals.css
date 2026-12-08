@@ -1,64 +1,78 @@
 @import "tailwindcss";
 
 :root {
-  --background: #111013;
-  --foreground: #EFECE3;
-  --primary: #4A70A9;
-  --secondary: #8FABD4;
+  --font-inter: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-tomorrow: "Arial Narrow", "Roboto Condensed", ui-sans-serif, system-ui, sans-serif;
+  --ink: #f2f0e9;
+  --ink-muted: #a8adb7;
+  --canvas: #0a0c0f;
+  --surface: #11151a;
+  --surface-raised: #171c22;
+  --line: #29313a;
+  --blue: #6f91bf;
+  --blue-bright: #9cb8dc;
+  --teal: #78a8a4;
+  --amber: #bd9b62;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-secondary: var(--secondary);
+  --color-background: var(--canvas);
+  --color-foreground: var(--ink);
+  --color-primary: var(--blue);
+  --color-secondary: var(--blue-bright);
 }
 
-* {
-  border-color: rgba(74, 112, 169, 0.3);
-}
-
+* { box-sizing: border-box; border-color: var(--line); }
+html { scroll-behavior: smooth; background: var(--canvas); }
 body {
-  background-color: #000000;
-  color: #EFECE3;
-  font-family: var(--font-tomorrow), sans-serif;
+  margin: 0;
+  background:
+    linear-gradient(rgba(111,145,191,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(111,145,191,.035) 1px, transparent 1px),
+    var(--canvas);
+  background-size: 40px 40px;
+  color: var(--ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
 }
+h1,h2,h3,h4,h5,h6 { font-family: var(--font-tomorrow), sans-serif; letter-spacing: -.025em; }
+a,button { touch-action: manipulation; }
+a:focus-visible,button:focus-visible { outline: 2px solid var(--blue-bright); outline-offset: 4px; }
+::selection { background: var(--blue); color: #08101a; }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-tomorrow), sans-serif;
+.site-shell { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
+.eyebrow {
+  color: var(--blue-bright); font-family: var(--font-tomorrow), sans-serif; font-size: .72rem;
+  font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
 }
-
+.gradient-text { color: var(--blue-bright); }
 .glass-card {
-  background: rgba(17, 24, 39, 0.6);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(74, 112, 169, 0.3);
-  border-radius: 0.75rem;
+  background: rgba(17,21,26,.94); border: 1px solid var(--line); border-radius: 4px;
+  box-shadow: 0 1px 0 rgba(255,255,255,.035) inset;
 }
+.glass-card-hover { transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease; }
+.glass-card-hover:hover { border-color: #526b88; background: var(--surface-raised); transform: translateY(-2px); }
 
-.glass-card-hover {
-  transition: all 0.3s ease;
-}
+.prose-panel p, .prose-panel li { color: #c1c5cc; }
+.prose-panel strong { color: var(--ink); }
+.metric-value { font-family: var(--font-tomorrow),sans-serif; font-variant-numeric: tabular-nums; }
+.rule-label { display:flex; align-items:center; gap:.6rem; color:var(--ink-muted); font-size:.76rem; letter-spacing:.12em; text-transform:uppercase; }
+.rule-label::before { content:""; width:28px; height:1px; background:var(--blue); }
 
-.glass-card-hover:hover {
-  border-color: rgba(74, 112, 169, 0.6);
-  box-shadow: 0 10px 40px rgba(74, 112, 169, 0.2);
-}
+/* Bring all legacy subpages into the same restrained system. */
+.text-white { color: var(--ink) !important; }
+.text-gray-300 { color: #c4c8cf !important; }
+.text-gray-400 { color: var(--ink-muted) !important; }
+.text-gray-500 { color: #858c97 !important; }
+.bg-gray-900 { background: #0d1014 !important; }
+.bg-gray-800\/50 { background: rgba(23,28,34,.72) !important; }
+.rounded-lg,.rounded-xl { border-radius: 4px !important; }
+.rounded-full { border-radius: 999px !important; }
+.shadow-lg { box-shadow:none !important; }
 
-.gradient-text {
-  color: #4A70A9;
-}
-
-.gradient-underline {
-  position: relative;
-}
-
-.gradient-underline::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 4px;
-  background: #4A70A9;
-  border-radius: 9999px;
+@media (max-width: 640px) { .site-shell { width:min(100% - 28px,1180px); } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto; }
+  *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
 }
